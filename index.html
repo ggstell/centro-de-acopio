@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Centro de acopio: Kirby Clash | Dashboard</title>
+
+        <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<section class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+        <div class="auth-brand"><span class="auth-logo"><img src="kirbylogo.webp" alt="Logo Kirby Clash"></span><strong>Centro de acopio: Kirby Clash</strong></div>
+        <p class="modal-kicker">ACCESO A LA ORGANIZACIÓN</p>
+        <h1>Inicia sesión</h1>
+        <p class="auth-description">Accede según el rol asignado por tu organización.</p>
+        <form id="login-form" class="auth-form">
+            <label for="login-user">Usuario</label>
+            <input id="login-user" autocomplete="username" placeholder="usuario" required>
+            <label for="login-password">Contraseña</label>
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="contraseña" required>
+            <button class="btn btn-primary" type="submit">Entrar</button>
+            <p class="login-error" id="login-error" role="alert"></p>
+        </form>
+        <small class="auth-note">Cuentas: IEST / iestanahuac · receptora / receptora123</small>
+    </div>
+</section>
+
+<div class="app">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon"><img src="kirbylogo.webp" alt="Logo Kirby Clash"></div>
+
+            <div class="logo-text">
+                <h2>Centro de acopio: Kirby Clash</h2>
+                <small>IEST Anahuac</small>
+            </div>
+        </div>
+
+
+        <div class="menu-title">
+            PRINCIPAL
+        </div>
+
+        <nav class="menu">
+
+            <a href="#dashboard" class="menu-item active">
+                <span class="menu-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#centros" class="menu-item">
+                <span class="menu-icon">🏢</span>
+                <span>Centros de acopio</span>
+            </a>
+
+            <a href="#campanas" class="menu-item">
+                <span class="menu-icon">🎯</span>
+                <span>Campañas</span>
+            </a>
+
+            <a href="#inventario" class="menu-item">
+                <span class="menu-icon">📦</span>
+                <span>Inventario</span>
+            </a>
+
+        </nav>
+
+
+        <div class="menu-title">
+            OPERACIÓN
+        </div>
+
+        <nav class="menu">
+
+            <a href="#recepciones" class="menu-item">
+                <span class="menu-icon">↓</span>
+                <span>Recepciones</span>
+            </a>
+
+            <a href="#entregas" class="menu-item">
+                <span class="menu-icon">↑</span>
+                <span>Entregas</span>
+            </a>
+
+            <a href="#mermas" class="menu-item">
+                <span class="menu-icon">⚠</span>
+                <span>Mermas</span>
+            </a>
+
+            <a href="#transferencias" class="menu-item">
+                <span class="menu-icon">⇄</span>
+                <span>Transferencias</span>
+            </a>
+
+            <a href="#ajustes" class="menu-item">
+                <span class="menu-icon">⚙</span>
+                <span>Ajustes</span>
+            </a>
+
+        </nav>
+
+
+        <div class="menu-title">
+            ADMINISTRACIÓN
+        </div>
+
+        <nav class="menu">
+
+            <a href="#usuarios" class="menu-item">
+                <span class="menu-icon">👥</span>
+                <span>Usuarios</span>
+            </a>
+
+            <a href="#reportes" class="menu-item">
+                <span class="menu-icon">📊</span>
+                <span>Reportes</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <button class="help-icon" id="help-button" type="button" aria-label="Abrir centro de soporte">
+                ?
+            </button>
+
+            <div>
+                <strong>¿Necesitas ayuda?</strong>
+                <small>Consulta el centro de soporte</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         CONTENIDO PRINCIPAL
+    ========================== -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div class="header-title">
+
+                <div class="mobile-menu">
+                    ☰
+                </div>
+
+                <div>
+                    <h1>Dashboard general</h1>
+                    <p>Resumen de operación de los centros de acopio</p>
+                </div>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button class="notification" type="button" aria-label="Ver notificaciones">
+                    🔔
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="notification-panel" id="notification-panel" hidden>
+                    <div class="notification-panel-header">
+                        <strong>Notificaciones</strong>
+                        <button id="clear-notifications" type="button">Limpiar</button>
+                    </div>
+                    <div class="notification-list" id="notification-list"></div>
+                </div>
+
+
+                <button class="user" type="button" aria-expanded="false" aria-label="Abrir menú de usuario">
+
+                    <div class="avatar">
+                        CG
+                    </div>
+
+                    <div class="user-info">
+
+                        <strong>
+                            Coordinador General
+                        </strong>
+
+                        <small>
+                            Administrador
+                        </small>
+
+                    </div>
+
+                    <span class="user-arrow">
+                        ▾
+                    </span>
+
+                </button>
+
+                <div class="user-menu-panel" id="user-menu-panel" hidden>
+                    <strong>Cambiar usuario</strong>
+                    <small>Selecciona una cuenta para cambiar la vista.</small>
+                    <form id="top-switch-user-form">
+                        <select id="top-user-select" class="settings-control"></select>
+                        <button class="btn btn-primary" type="submit">Aplicar cambio</button>
+                    </form>
+                </div>
+
+                <button class="logout-button" id="logout-button" type="button">Salir</button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             CONTENT
+        ========================== -->
+
+        <section class="content">
+
+
+            <!-- TITULO -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <h2>
+                        Resumen general
+                    </h2>
+
+                    <p>
+                        Consulta el estado actual de centros, campañas e inventario.
+                    </p>
+
+                </div>
+
+
+                <button class="btn btn-primary" id="new-movement" type="button">
+                    <span>+</span>
+                    Nuevo movimiento
+                </button>
+
+            </div>
+
+
+            <!-- =========================
+                 ESTADÍSTICAS
+            ========================== -->
+
+            <div class="stats-grid">
+
+
+                <article class="stat-card">
+
+                    <div class="stat-header">
+
+                        <span class="stat-title">
+                            Centros activos
+                        </span>
+
+                        <div class="stat-icon blue">
+                            🏢
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value">
+                        12
+                    </div>
+
+                    <div class="stat-footer">
+                        <span class="positive">
+                            ↑ 2
+                        </span>
+
+                        nuevos este mes
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-header">
+
+                        <span class="stat-title">
+                            Campañas activas
+                        </span>
+
+                        <div class="stat-icon purple">
+                            🎯
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value">
+                        4
+                    </div>
+
+                    <div class="stat-footer">
+                        8 centros participantes
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-header">
+
+                        <span class="stat-title">
+                            Stock total
+                        </span>
+
+                        <div class="stat-icon green">
+                            📦
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value">
+                        8,420
+                    </div>
+
+                    <div class="stat-footer">
+                        pesos disponibles
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-header">
+
+                        <span class="stat-title">
+                            Entregas realizadas
+                        </span>
+
+                        <div class="stat-icon orange">
+                            🚚
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value">
+                        1,245
+                    </div>
+
+                    <div class="stat-footer">
+                        <span class="positive">
+                            ↑ 14.5%
+                        </span>
+
+                        vs. mes anterior
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+            <!-- =========================
+                 DOS COLUMNAS
+            ========================== -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- STOCK POR CAMPAÑA -->
+
+                <section class="panel" id="inventario">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Stock por campaña</h3>
+
+                            <p>
+                                Inventario disponible actualmente
+                            </p>
+                        </div>
+
+                        <a href="#inventario" class="scroll-link">
+                            Ver detalle →
+                        </a>
+
+                    </div>
+
+
+                    <div class="campaign-list">
+
+
+                        <div class="campaign">
+
+                            <div class="campaign-info">
+
+                                <div class="campaign-name">
+                                    <span class="campaign-dot blue-bg"></span>
+                                    Despensa 2026
+                                </div>
+
+                                <strong>
+                                    3,420
+                                </strong>
+
+                            </div>
+
+                            <div class="progress">
+                                <div
+                                    class="progress-bar blue-bar"
+                                    style="width: 82%">
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="campaign">
+
+                            <div class="campaign-info">
+
+                                <div class="campaign-name">
+                                    <span class="campaign-dot green-bg"></span>
+                                    Apoyo Escolar
+                                </div>
+
+                                <strong>
+                                    2,180
+                                </strong>
+
+                            </div>
+
+                            <div class="progress">
+                                <div
+                                    class="progress-bar green-bar"
+                                    style="width: 64%">
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="campaign">
+
+                            <div class="campaign-info">
+
+                                <div class="campaign-name">
+                                    <span class="campaign-dot orange-bg"></span>
+                                    Invierno 2026
+                                </div>
+
+                                <strong>
+                                    1,740
+                                </strong>
+
+                            </div>
+
+                            <div class="progress">
+                                <div
+                                    class="progress-bar orange-bar"
+                                    style="width: 51%">
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="campaign">
+
+                            <div class="campaign-info">
+
+                                <div class="campaign-name">
+                                    <span class="campaign-dot purple-bg"></span>
+                                    Emergencia Norte
+                                </div>
+
+                                <strong>
+                                    1,080
+                                </strong>
+
+                            </div>
+
+                            <div class="progress">
+                                <div
+                                    class="progress-bar purple-bar"
+                                    style="width: 32%">
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+                <!-- MOVIMIENTOS -->
+
+                <section class="panel" id="movimientos">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Últimos movimientos</h3>
+
+                            <p>
+                                Actividad reciente
+                            </p>
+                        </div>
+
+                        <a href="#movimientos" class="scroll-link">
+                            Ver todos →
+                        </a>
+
+                    </div>
+
+
+                    <div class="movements">
+
+
+                        <div class="movement">
+
+                            <div class="movement-icon movement-entry">
+                                ↓
+                            </div>
+
+                            <div class="movement-info">
+
+                                <strong>
+                                    Recepción
+                                </strong>
+
+                                <small>
+                                    Centro Norte · Hoy 11:30
+                                </small>
+
+                            </div>
+
+                            <strong class="movement-value entry">
+                                +250
+                            </strong>
+
+                        </div>
+
+
+                        <div class="movement">
+
+                            <div class="movement-icon movement-exit">
+                                ↑
+                            </div>
+
+                            <div class="movement-info">
+
+                                <strong>
+                                    Entrega
+                                </strong>
+
+                                <small>
+                                    Centro Centro · Hoy 10:45
+                                </small>
+
+                            </div>
+
+                            <strong class="movement-value exit">
+                                -120
+                            </strong>
+
+                        </div>
+
+
+                        <div class="movement">
+
+                            <div class="movement-icon movement-transfer">
+                                ⇄
+                            </div>
+
+                            <div class="movement-info">
+
+                                <strong>
+                                    Transferencia
+                                </strong>
+
+                                <small>
+                                    Centro Sur → Norte · Ayer
+                                </small>
+
+                            </div>
+
+                            <strong class="movement-value">
+                                100
+                            </strong>
+
+                        </div>
+
+
+                        <div class="movement">
+
+                            <div class="movement-icon movement-adjustment">
+                                ⚙
+                            </div>
+
+                            <div class="movement-info">
+
+                                <strong>
+                                    Ajuste
+                                </strong>
+
+                                <small>
+                                    Centro Oriente · Ayer
+                                </small>
+
+                            </div>
+
+                            <strong class="movement-value entry">
+                                +15
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- =========================
+                 TABLA DE CENTROS
+            ========================== -->
+
+            <section class="panel table-panel" id="centros">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Centros de acopio</h3>
+
+                        <p>
+                            Estado actual de los centros registrados
+                        </p>
+                    </div>
+
+                    <a href="#centros" class="scroll-link">
+                        Ver todos →
+                    </a>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    CENTRO
+                                </th>
+
+                                <th>
+                                    ENCARGADO
+                                </th>
+
+                                <th>
+                                    CAMPAÑAS
+                                </th>
+
+                                <th>
+                                    STOCK
+                                </th>
+
+                                <th>
+                                    ESTADO
+                                </th>
+
+                                <th>
+                                    ÚLTIMO MOVIMIENTO
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>
+                                    <div class="center-name">
+                                        <div class="center-icon">
+                                            N
+                                        </div>
+
+                                        <div>
+                                            <strong>
+                                                Centro Norte
+                                            </strong>
+
+                                            <small>
+                                                Hermosillo
+                                            </small>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    Juan Pérez
+                                </td>
+
+                                <td>
+                                    <span class="campaign-count">
+                                        3 campañas
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        2,340
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    <span class="status active">
+                                        Activo
+                                    </span>
+                                </td>
+
+                                <td>
+                                    Hoy, 11:30
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="center-name">
+
+                                        <div class="center-icon">
+                                            C
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                Centro Centro
+                                            </strong>
+
+                                            <small>
+                                                Hermosillo
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    María López
+                                </td>
+
+                                <td>
+                                    <span class="campaign-count">
+                                        2 campañas
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        1,870
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    <span class="status active">
+                                        Activo
+                                    </span>
+                                </td>
+
+                                <td>
+                                    Hoy, 10:45
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="center-name">
+
+                                        <div class="center-icon">
+                                            S
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                Centro Sur
+                                            </strong>
+
+                                            <small>
+                                                Hermosillo
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    Carlos Ramírez
+                                </td>
+
+                                <td>
+                                    <span class="campaign-count">
+                                        2 campañas
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        1,420
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    <span class="status warning">
+                                        Bajo stock
+                                    </span>
+                                </td>
+
+                                <td>
+                                    Ayer, 17:20
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="center-name">
+
+                                        <div class="center-icon">
+                                            O
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                Centro Oriente
+                                            </strong>
+
+                                            <small>
+                                                Hermosillo
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    Ana García
+                                </td>
+
+                                <td>
+                                    <span class="campaign-count">
+                                        1 campaña
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        1,080
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    <span class="status active">
+                                        Activo
+                                    </span>
+                                </td>
+
+                                <td>
+                                    Ayer, 16:10
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+<div class="modal-backdrop" id="movement-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="close-modal" type="button" aria-label="Cerrar ventana">×</button>
+        <p class="modal-kicker">NUEVO MOVIMIENTO</p>
+        <h2 id="modal-title">Registrar transferencia</h2>
+        <p class="modal-description">Ingresa la cantidad de pesos que deseas transferir.</p>
+        <form id="movement-form">
+            <label for="movement-type">Tipo de movimiento</label>
+            <select id="movement-type" required>
+                <option value="Recepción">Recepción</option>
+                <option value="Entrega">Entrega</option>
+                <option value="Ajuste">Ajuste</option>
+                <option value="Transferencia" selected>Transferencia</option>
+            </select>
+            <label for="movement-center">Centro</label>
+            <select id="movement-center" required>
+                <option>Centro Norte</option>
+                <option>Centro Centro</option>
+                <option>Centro Sur</option>
+                <option>Centro Oriente</option>
+            </select>
+            <label for="movement-user">Registrado por</label>
+            <select id="movement-user" required></select>
+            <label for="movement-quantity">Cantidad de pesos</label>
+            <input id="movement-quantity" type="number" min="1" step="0.01" placeholder="Ej. 250.00" required>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancel-modal" type="button">Cancelar</button>
+                <button class="btn btn-primary" type="submit">Aceptar</button>
+            </div>
+        </form>
+    </section>
+</div>
+<div class="modal-backdrop" id="help-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <button class="modal-close" id="close-help" type="button" aria-label="Cerrar soporte">×</button>
+        <p class="modal-kicker">SOPORTE</p>
+        <h2 id="help-title">Centro de ayuda</h2>
+        <p class="modal-description">Estamos aquí para ayudarte con la operación de tu centro de acopio.</p>
+        <div class="support-options">
+            <a href="mailto:soporte@iestanahuac.mx" class="support-option"><strong>Correo de soporte</strong><small>soporte@iestanahuac.mx</small></a>
+            <a href="tel:+528331837725" class="support-option"><strong>Línea de atención</strong><small>833 183 7725</small></a>
+        </div>
+    </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+iv class="user-profile">
+<img src="avatar.png" alt="Avatar" id="avatar">
+<div class="user-info">
+    <h3 id="user-name">IEST</h3>
+    <¡-- Selector tipo menú desplegable -->
+    <select id="account-selector" onchange="changeAccount(this.value)">
+        <option value="coord_todos">coordinador . Todos los centros</option>
+        <option value="coord_norte">coordinador . Centro Norte</option>
+        <option value="coord_sur">coordinador . Centro Sur</option>
+    </select>
+</div>
+<button id="logout-btn">Salir</button>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
